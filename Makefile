@@ -2,7 +2,7 @@ SHELL := /bin/bash
 GO ?= go
 COMPOSE ?= docker compose
 
-.PHONY: help up down logs restart infra build run test race vet fmt lint coverage smoke clean diagram chart guard
+.PHONY: diagrams-check  help up down logs restart infra build run test race vet fmt lint coverage smoke clean diagram chart guard
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -67,3 +67,7 @@ guard:
 		echo "the chart rendered with no credentials: the guard is broken"; exit 1; \
 	fi
 	@echo "the chart refuses to render without credentials"
+
+diagrams-check: ## Parse every Mermaid diagram (a broken one only shows up as an error box on GitHub)
+	@cd tools/mermaid-check && npm ci --silent --no-audit --no-fund && node check.mjs
+

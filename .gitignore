@@ -32,3 +32,6 @@ go.work.sum
 # Editor/IDE
 .idea/
 .vscode/
+
+# Mermaid checker dependencies
+node_modules/
